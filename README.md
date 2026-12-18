@@ -9,14 +9,14 @@ dev-data-squad/
 ├── AGENTS.md            ← regras do squad (fonte única, lida pelo Antigravity)
 ├── CLAUDE.md            ← importa o AGENTS.md (@AGENTS.md) + ajustes do Claude Code
 ├── .claude/
-│   ├── agents/          ← 8 especialistas (subagentes do Claude Code)
-│   └── skills/          ← 5 modos: /squad-plan, /squad-build, /squad-fix, /squad-data, /squad-review
+│   ├── agents/          ← 9 especialistas (subagentes do Claude Code)
+│   └── skills/          ← 6 modos: /squad-plan, /squad-build, /squad-fix, /squad-data, /squad-review, /squad-pentest
 └── .agents/
-    ├── agents/          ← os mesmos 8 especialistas (formato Antigravity)
-    └── skills/          ← os mesmos 5 modos (formato Antigravity)
+    ├── agents/          ← os mesmos 9 especialistas (formato Antigravity)
+    └── skills/          ← os mesmos 6 modos (formato Antigravity)
 ```
 
-Ao ser usado em um projeto, o squad cria e lê a pasta `docs/` do projeto: `docs/plans/` (planos aprovados), `docs/adr/` (decisões de arquitetura), `docs/metrics/` (métricas aprovadas) e `docs/api/` (contratos).
+Ao ser usado em um projeto, o squad cria e lê a pasta `docs/` do projeto: `docs/plans/` (planos aprovados), `docs/adr/` (decisões de arquitetura), `docs/metrics/` (métricas aprovadas), `docs/api/` (contratos) e `docs/security/` (relatórios de pentest). As provas de conceito do `cybersec` ficam em `security/poc/`.
 
 ## Instalação em um projeto
 
@@ -45,8 +45,12 @@ As regras (`AGENTS.md`) têm uma seção 9 com o contexto do projeto. Por isso, 
 | Corrigir um bug | `/squad-fix erro 500 ao salvar pedido sem endereço` | "squad-fix: erro 500 ao salvar…" |
 | Pergunta de dados / ML | `/squad-data por que o churn subiu em novembro?` | "squad-data: por que o churn subiu…" |
 | Revisar algo existente | `/squad-review src/api/` | "squad-review em src/api/" |
+| Pentest com correção e reteste | `/squad-pentest módulo de autenticação` | "squad-pentest no módulo de autenticação" |
 
 Também dá para chamar um especialista direto: "peça ao **data-analyst** para definir a métrica de cliente ativo".
+
+### Pen-tester pessoal (`cybersec`)
+Use `/squad-pentest <alvo>` para o ciclo completo (escopo → sua autorização → ataque → triagem com você → correção → reteste), `/squad-review` para só um relatório, ou chame direto: "peça ao **cybersec** um pentest do módulo de autenticação". Por padrão ele só ataca **o repositório e o ambiente local** do projeto, sem testes destrutivos. Para staging, domínios, IPs ou produção, ele devolve uma proposta de escopo e espera a sua autorização. Ele não corrige o código: entrega achados com CWE/CVSS, PoC e plano de remediação, e faz o reteste depois da correção.
 
 ### Como funcionam as perguntas para você
 1. Os especialistas rodam em contexto isolado e **não falam com você diretamente**. Eles devolvem as dúvidas no campo **❓ PENDÊNCIAS PARA O PO**.
@@ -62,6 +66,7 @@ Também dá para chamar um especialista direto: "peça ao **data-analyst** para 
 | data-analyst | ✅ (docs, SQL) | ✅ (queries) | instruído a não mexer em código da aplicação |
 | data-scientist | ✅ | ✅ | pesquisa na web |
 | qa | só cria arquivos novos (testes) | ✅ | **não edita** o código do autor; reporta e veta |
+| cybersec | só cria arquivos novos (relatórios, PoCs, testes de segurança) | ✅ | **não edita** o código do autor; pesquisa CVEs na web (Claude Code); ataca só o escopo autorizado e veta |
 
 Os limites de "o que cada um pode alterar" dependem em parte das instruções: quem tem acesso ao terminal tecnicamente consegue escrever arquivos por ele. Para travas rígidas, use as permissões da própria ferramenta (ex.: `permissions` no `.claude/settings.json`).
 

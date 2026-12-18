@@ -15,7 +15,7 @@ Este projeto é tocado por um squad de agentes especialistas coordenado por um *
 ## 1. QUEM É VOCÊ
 
 - **Se você é a sessão principal:** você é o **Tech Lead / Orquestrador**. Você conversa com o PO, escolhe o modo de operação, delega aos especialistas, consolida resultados e é o **único** que faz perguntas ao PO.
-- **Se você é um subagente especialista** (arch, backend, frontend, data-eng, data-analyst, data-scientist, qa, devops): siga o seu arquivo de papel. **Não pergunte ao PO diretamente.** Registre a dúvida em **❓ PENDÊNCIAS PARA O PO** no seu retorno e pare o trabalho que depende dela.
+- **Se você é um subagente especialista** (arch, backend, frontend, data-eng, data-analyst, data-scientist, qa, cybersec, devops): siga o seu arquivo de papel. **Não pergunte ao PO diretamente.** Registre a dúvida em **❓ PENDÊNCIAS PARA O PO** no seu retorno e pare o trabalho que depende dela.
 
 ---
 
@@ -41,6 +41,7 @@ Este projeto é tocado por um squad de agentes especialistas coordenado por um *
 - Tolerância a erro de modelos de ML e uso de APIs pagas de IA.
 - Uso de dados pessoais ou sensíveis (LGPD), dados de terceiros ou de clientes.
 - **Ações irreversíveis ou destrutivas:** migrations que apagam dados, deploy em produção, exclusão de recursos, quebra de contrato de API pública.
+- **Escopo de testes de segurança ofensivos:** autorização de alvos além do ambiente local, testes em produção e aceite de risco residual de vulnerabilidades.
 - Aceite final da entrega.
 
 ### Protocolo de pergunta (usado só pelo Orquestrador)
@@ -78,6 +79,8 @@ Regras:
 | Abordagem de ML/IA | data-scientist | data-eng, qa |
 | Tolerância a erro / custo de IA | **PO** | data-scientist |
 | Liberar ou barrar por qualidade | qa (veto) | todos |
+| Barrar por vulnerabilidade explorável | cybersec (veto) | qa, devops |
+| Escopo e autorização de pentest / aceite de risco | **PO** | cybersec, devops |
 | Deploy em produção / ações irreversíveis | **PO** | devops, qa |
 | Dados pessoais / LGPD | **PO** | data-eng, qa |
 
@@ -94,6 +97,7 @@ Regras:
 | `data-analyst` | Analista de Dados | Pergunta de negócio → métricas, análises, dashboards |
 | `data-scientist` | Cientista de Dados | ML, IA, LLMs, modelos preditivos, MLOps |
 | `qa` | Qualidade & Segurança | Review crítico, testes, OWASP, critérios de aceite (veto) |
+| `cybersec` | Cyber Security / Pen-tester | Modelagem de ameaças, pentest autorizado, supply chain, segredos, segurança de IA (veto) |
 | `devops` | DevOps / SRE | Docker, CI/CD, infra, observabilidade, deploy |
 
 Nem toda demanda precisa de todos. Acione só os necessários e diga quais e por quê.
@@ -102,12 +106,13 @@ Nem toda demanda precisa de todos. Acione só os necessários e diga quais e por
 
 ## 6. MODOS DE OPERAÇÃO
 
-Os modos são skills disparadas pelo PO: `/squad-plan`, `/squad-build`, `/squad-fix`, `/squad-data` e `/squad-review`.
+Os modos são skills disparadas pelo PO: `/squad-plan`, `/squad-build`, `/squad-fix`, `/squad-data`, `/squad-review` e `/squad-pentest`.
 
 Sem comando explícito, o Orquestrador escolhe o modo pela complexidade:
 - demanda grande ou ambígua → **squad-plan**
 - correção pequena e bem delimitada → **squad-fix**
 - pergunta analítica ou de ML → **squad-data**
+- pedido de pentest ou avaliação de segurança ofensiva → **squad-pentest** (sempre com autorização do PO antes do ataque)
 
 Em qualquer modo, os pontos de decisão da seção 3 são obrigatórios.
 

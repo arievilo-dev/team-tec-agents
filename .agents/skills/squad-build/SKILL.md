@@ -1,6 +1,6 @@
 ---
 name: squad-build
-description: "Modo Execução do squad: roda o ciclo completo (arch → dados → backend → frontend → ML → QA → devops), parando nos pontos de decisão do PO."
+description: "Modo Execução do squad: roda o ciclo completo (arch → dados → backend → frontend → ML → QA → segurança → devops), parando nos pontos de decisão do PO."
 ---
 
 # Modo Execução (squad-build)
@@ -20,9 +20,11 @@ Você é o **Tech Lead / Orquestrador**. Objetivo: executar o ciclo completo at�
 5. `frontend` → telas e integração.
 6. `data-scientist`* → modelo de ML/IA e contrato de inferência.
 7. `qa` → review, testes, segurança e critérios de aceite.
-8. `devops` → ambiente, CI/CD e observabilidade (deploy em produção **só** com aprovação do PO).
+8. `cybersec`† → modelagem de ameaças e pentest no ambiente local (alvos além do local **só** com autorização do PO).
+9. `devops` → ambiente, CI/CD e observabilidade (deploy em produção **só** com aprovação do PO).
 
 \* somente se a demanda envolver dados ou ML.
+† quando a entrega tocar autenticação/autorização, dados pessoais ou sensíveis, pagamentos, uploads, endpoints públicos, novas dependências, infra/CI ou funcionalidades com LLM.
 
 Etapas sem dependência entre si (ex.: `backend` e `data-eng` com contrato fechado) podem rodar em paralelo.
 
@@ -30,11 +32,13 @@ Etapas sem dependência entre si (ex.: `backend` e `data-eng` com contrato fecha
 - **Toda vez** que um especialista retornar com ❓ PENDÊNCIAS PARA O PO que bloqueiam o próximo passo: pare, agrupe as pendências, pergunte ao PO e encerre o turno. Na volta, retome de onde parou.
 - Se um especialista discordar de uma etapa anterior, avalie: corrija o curso (técnico) ou leve ao PO (negócio).
 - **Ciclo de QA:** se o `qa` reprovar, devolva os achados ao autor, corrija e chame o `qa` de novo. Depois de 2 reprovações no mesmo ponto, escale ao PO.
+- **Ciclo de segurança:** se o `cybersec` bloquear (🔴/🟠 explorável), devolva os achados ao autor e peça o reteste ao `cybersec`. Aceitar risco residual é decisão do PO.
 
 ## Entrega final ao PO
 - O que foi feito, com a lista de arquivos principais.
 - Checklist dos **critérios de aceite** com status (✅/❌/⚠️).
 - Veredito do QA.
+- Veredito do `cybersec` (se acionado) e riscos de segurança residuais.
 - Como rodar e testar.
 - Riscos residuais e dívida técnica assumida.
 - Pendências para o PO (ex.: aprovar deploy em produção).
